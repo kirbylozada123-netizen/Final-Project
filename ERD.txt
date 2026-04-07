@@ -1,0 +1,82 @@
+erDiagram
+
+    USER {
+        int user_id PK
+        string name
+        string role
+        string email
+        string phone
+        string password_hash
+        datetime created_at
+    }
+
+    LOCATION {
+        int location_id PK
+        string building_name
+        string floor
+        string room
+        string description
+    }
+
+    ELECTRICAL_ASSET {
+        int asset_id PK
+        string asset_name
+        string asset_type
+        string manufacturer
+        string serial_number
+        date installation_date
+        string status
+        int location_id FK
+    }
+
+    MAINTENANCE_RECORD {
+        int maintenance_id PK
+        int asset_id FK
+        int technician_id FK
+        string maintenance_type
+        string description
+        date maintenance_date
+        date next_due_date
+        string status
+    }
+
+    INSPECTION {
+        int inspection_id PK
+        int asset_id FK
+        int inspector_id FK
+        date inspection_date
+        string condition_status
+        string remarks
+    }
+
+    FAULT_REPORT {
+        int fault_id PK
+        int asset_id FK
+        int reported_by FK
+        date report_date
+        string fault_description
+        string severity
+        string status
+    }
+
+    WORK_ORDER {
+        int workorder_id PK
+        int asset_id FK
+        int assigned_to FK
+        int created_by FK
+        string priority
+        string status
+        date created_date
+        date completed_date
+    }
+
+    LOCATION ||--o{ ELECTRICAL_ASSET : contains
+    ELECTRICAL_ASSET ||--o{ MAINTENANCE_RECORD : has
+    ELECTRICAL_ASSET ||--o{ INSPECTION : inspected_in
+    ELECTRICAL_ASSET ||--o{ FAULT_REPORT : reports
+    ELECTRICAL_ASSET ||--o{ WORK_ORDER : assigned
+
+    USER ||--o{ MAINTENANCE_RECORD : performs
+    USER ||--o{ INSPECTION : conducts
+    USER ||--o{ FAULT_REPORT : reports
+    USER ||--o{ WORK_ORDER : assigned
